@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beach Quest | Sahilde Macera Başlıyor!</title>
+    <!-- Meta tags for SEO & Mobile Web App optimization -->
+    <meta name="description" content="Beach Quest - Sahilde eğlenceli ve interaktif QR macera oyunu! Görevleri tamamla, pengueni bul ve şampiyon ol!">
+    <meta name="theme-color" content="#0d3b66">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Floating Sun Light Effect -->
+    <div class="floating-sun"></div>
+
+    <!-- Floating Alert Toast Message -->
+    <div id="toast-alert" class="toast-msg"></div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+
+        <!-- ================= LANDING SCREEN ================= -->
+        <section id="landing-screen" class="screen active">
+            <div class="welcome-logo-container">
+                <span class="logo-icon">🏖️</span>
+                <h1 class="logo-title gradient-text">Beach Quest</h1>
+                <p class="logo-subtitle">Sahil Macerası</p>
+            </div>
+            
+            <div class="glass-panel landing-card">
+                <h2 style="font-size: 1.5rem; margin-bottom: 12px;">Maceraya Hazır Mısın?</h2>
+                <p class="landing-desc">
+                    Beach Quest, sahildeki 7 farklı gizli bölgeyi keşfedip görevleri tamamlayacağın, ardından gizli nesneyi (sevimli peluş pengueni!) bulup şampiyonluğa koşacağın dinamik bir macera oyunudur!
+                </p>
+                
+                <form id="welcome-form" onsubmit="handleStartQuest(event)">
+                    <div class="input-group">
+                        <label for="team-name-input" class="input-label">TAKIM ADINIZ</label>
+                        <input type="text" id="team-name-input" class="input-field" placeholder="Örn: Kuzey Penguenleri" autocomplete="off" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        Macerayı Başlat 🌊
+                    </button>
+                </form>
+            </div>
+
+            <!-- Event Rules Summary Card -->
+            <div class="glass-panel" style="padding: 18px;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <span>📜</span> Oyun Kuralları
+                </h3>
+                <div style="font-size: 0.85rem; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; color: var(--text-muted);">
+                    <div>• Sahildeki 7 ara bölgeyi sırayla bulup QR kodları okutun.</div>
+                    <div>• Bölgelerdeki görevleri yerine getirdikten sonra alandaki görevliye gösterip doğrulama şifrenizi alın.</div>
+                    <div>• Tüm etaplar tamamlandığında gizli kutup canlısı <strong>Peluş Penguen</strong> figürünü bulup final noktasına getirin!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PLAYING DASHBOARD SCREEN ================= -->
+        <section id="dashboard-screen" class="screen">
+            <!-- Header bar -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div>
+                    <h2 id="team-badge-text" class="gradient-text" style="font-size: 1.4rem;">Takım Adı</h2>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Aktif Görev Kartı</p>
+                </div>
+            </div>
+
+            <!-- Passport Stamp Board (Görsel #6) -->
+            <div class="glass-panel" style="padding: 16px 20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:8px;">
+                    <h3 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Quest Pasaportu</h3>
+                    <span style="font-size:0.75rem; color: var(--primary-teal); font-weight:600;">Etap Durumu</span>
+                </div>
+                <div id="passport-stamps-container" class="passport-stamps">
+                    <!-- Stamps generated via JS -->
+                </div>
+            </div>
+
+            <!-- Guidance Card (Next Mission) -->
+            <div class="glass-panel guidance-panel">
+                <div id="guidance-icon-box" class="guidance-icon">🌊</div>
+                <h3 class="guidance-title">Sonraki Hedef</h3>
+                <h2 id="guidance-zone-title" style="font-size: 1.6rem; color: #fff; margin-bottom: 10px;">Bölge İsmi</h2>
+                
+                <p style="font-size:0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Bölge İpucu</p>
+                <div id="guidance-clue" class="guidance-clue-box">
+                    "İpucu metni yüklenecektir."
+                </div>
+
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">
+                    Yukarıdaki bölgeyi bulun ve oradaki QR tabelasını taratarak görevi açın!
+                </p>
+
+                <button onclick="openQRScanner()" class="btn btn-primary" style="margin-top: 5px;">
+                    <span>📷</span> QR Kodu Tara
+                </button>
+            </div>
+
+            <!-- Footer options -->
+            <div style="text-align: center; margin-top: 10px;">
+                <button onclick="resetGame()" class="btn btn-secondary" style="font-size: 0.8rem; padding: 10px 20px; width: auto; display: inline-flex; border-radius: 12px;">
+                    Macerayı Sıfırla
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= ACTIVE TASK DETAIL SCREEN ================= -->
+        <section id="task-screen" class="screen">
+            <div class="glass-panel task-card">
+                <div class="task-header">
+                    <span id="task-tag-badge" class="task-tag tag-medium">Kategori</span>
+                </div>
+                
+                <h2 id="task-title-text" class="task-title">Görev Adı</h2>
+                <p id="task-desc-text" class="task-description">
+                    Görev yönergeleri ve talimatları buraya yazılacaktır.
+                </p>
+
+                <!-- Optional Task Video/Selfie countdown timer -->
+                <div id="task-timer-box" class="timer-container" style="display: none;">
+                    <div class="timer-wheel">
+                        <div class="timer-circle"></div>
+                    </div>
+                    <div>
+                        <div id="timer-countdown" class="timer-text">20s</div>
+                        <div class="timer-label">Video Kayıt Sayacı</div>
+                    </div>
+                </div>
+
+                <!-- Verification Panel -->
+                <div class="verification-panel">
+                    <div class="verification-notice">
+                        <i>⚠️</i>
+                        <span>Doğrulama için görevliyle görüşün!</span>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+                        Görevinizi başarıyla gerçekleştirdikten sonra alandaki Beach Quest görevlisinden onay şifresini öğrenip aşağıya girin.
+                    </p>
+
+                    <div class="input-group" style="margin-bottom: 12px;">
+                        <label for="staff-password-input" class="input-label">GÖREVLİ PAROLASI</label>
+                        <input type="text" id="staff-password-input" class="input-field" placeholder="Parolayı girin..." style="text-align: center; letter-spacing: 0.15em; font-weight: 700; text-transform: uppercase;">
+                    </div>
+
+                    <button onclick="verifyStaffPassword()" class="btn btn-accent">
+                        Görevi Onayla ⭐
+                    </button>
+                </div>
+
+                <button onclick="cancelTask()" class="btn btn-secondary" style="margin-top: 15px;">
+                    Haritaya Dön
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= FINISH / SUCCESS SCREEN ================= -->
+        <section id="finish-screen" class="screen">
+            <div class="glass-panel finish-card">
+                <div class="finish-icon">🏆</div>
+                <h2 class="finish-title gradient-text">Tebrikler!</h2>
+                <p style="font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 5px;" id="finish-team-name">Takım Adı</p>
+                <p style="font-size: 0.85rem; color: var(--primary-teal); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px;">BEACH QUEST ŞAMPİYONU!</p>
+
+                <p class="congratulations-message">
+                    Sahildeki tüm etapları başarıyla tamamladınız, gizli peluş pengueni buldunuz ve görev masasında kupayı kaldırmayı başardınız!
+                </p>
+
+                <div class="finish-stats" style="grid-template-columns: 1fr;">
+                    <div>
+                        <div id="finish-time-val" class="finish-stat-val">12:45</div>
+                        <div class="finish-stat-label">Toplam Süre</div>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 25px;">
+                    Sürenizi görevliye göstererek ödüllerinizi teslim alabilirsiniz!
+                </p>
+
+                <button onclick="resetGame()" class="btn btn-primary">
+                    Yeniden Başla 🌊
+                </button>
+            </div>
+        </section>
+
+    </div> <!-- End App Container -->
+
+    <!-- ================= PERSISTENT BOTTOM PASSPORT BAR ================= -->
+    <div id="bottom-passport-bar" class="bottom-passport-bar" style="display: none; justify-content: center;">
+        <button onclick="renderBottomSheetPassport()" class="passport-trigger-btn" style="width: 100%; justify-content: center;">
+            <span>🐧</span> <span id="bottom-team-name">Takım</span>
+        </button>
+    </div>
+
+    <!-- ================= PERSISTENT BOTTOM SHEET PASSPORT MODAL ================= -->
+    <div id="passport-overlay-modal" class="passport-overlay">
+        <div class="passport-sheet">
+            <div class="passport-sheet-header">
+                <div>
+                    <h3 style="font-size: 1.2rem;">Quest Pasaport Detayları</h3>
+                    <p style="font-size: 0.75rem; color: var(--text-muted);">Bölgelerin anlık tamamlanma durumu</p>
+                </div>
+                <button onclick="document.getElementById('passport-overlay-modal').classList.remove('active')" class="passport-sheet-close">×</button>
+            </div>
+            
+            <div id="passport-grid-list" class="passport-grid-list">
+                <!-- Grid list elements generated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= QR CODE CAMERA SCANNER MODAL ================= -->
+    <div id="qr-scanner-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <button onclick="closeQRScanner()" class="modal-close">×</button>
+            
+            <h3 style="text-align: center; margin-bottom: 5px;">QR Kod Okut</h3>
+            <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px;">Tabeladaki QR kodunu taratın</p>
+            
+            <div class="scanner-box">
+                <div class="scanner-laser"></div>
+                <!-- html5-qrcode camera stream target -->
+                <div id="qr-reader-container"></div>
+            </div>
+
+            <!-- Manual Fallback Entry in case of camera failure -->
+            <div class="manual-entry-divider">Veya Manuel Kod Girin</div>
+            
+            <div class="input-group" style="margin-bottom: 15px;">
+                <input type="text" id="manual-code-input" class="input-field" placeholder="Örn: QR-VOLLEY" style="text-align: center; font-weight: 700; text-transform: uppercase;">
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button onclick="closeQRScanner()" class="btn btn-secondary" style="flex: 1; margin: 0;">Kapat</button>
+                <button onclick="submitManualCode()" class="btn btn-primary" style="flex: 1; margin: 0;">Kodu Gönder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- External CDN libraries -->
+    <!-- Html5Qrcode Library for Camera Stream QR Scanning -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <!-- Canvas Confetti for victory explosions -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
