@@ -7,7 +7,7 @@ const ZONES = {
         name: "Giriş Alanı (Başlangıç)",
         category: "Başlangıç",
         difficulty: "EASY",
-        task: "Hoş geldiniz! Görev masasından takım bilekliklerinizi ve fiziksel pasaport kartınızı teslim alın, görevliyle tanışın ve macerayı başlatın.",
+        task: "Hoş geldiniz! Görev masasından fiziksel pasaport kartınızı teslim alın, görevliyle tanışın ve macerayı başlatın.",
         clue: "Maceranın kapısı! Giriş kapısındaki kayıt masasını bul ve ilk görevini tamamla.",
         shortcut: "QR-GIRIS",
         staffPassword: "BEACHSTART",
@@ -51,7 +51,7 @@ const ZONES = {
         name: "Dekor Alanı",
         category: "QR & Bulmaca",
         difficulty: "EASY",
-        task: "Sahildeki en renkli dekoratif tabelayı veya sörf tahtasını bulun. Altında komik ve çılgın bir poz vererek grupça fotoğraf çekilin.",
+        task: "Sahildeki renkli pankartlarımızla birlikte grupça fotoğraf çekilin!",
         clue: "Sahilen en renkli, Instagram'lık fotoğraf dekorunun altında sonraki şifre gizli.",
         shortcut: "QR-DEKOR",
         staffPassword: "PRETTYVIEW",
@@ -73,8 +73,8 @@ const ZONES = {
         name: "Su Sporları İstasyonu",
         category: "Beach Challenge",
         difficulty: "HARD",
-        task: "Su sporları istasyonuna gidin! Oradaki kano, sörf tahtası veya deniz yatağıyla yaratıcı bir grup pozu verip fotoğraf çekinin.",
-        clue: "Deniz dalgalarının köpürdüğü, kano ve jet skilerin dizildiği sahil kenarına yönel.",
+        task: "Sahil kenarında ekibinle birlikte harika bir deniz selfiesi çekin!",
+        clue: "Deniz dalgalarının köpürdüğü, sıcak kumlara yönel.",
         shortcut: "QR-WATER",
         staffPassword: "WAVESTRIKE",
         icon: "🏄"
@@ -85,28 +85,28 @@ const ZONES = {
         category: "QR & Bulmaca",
         difficulty: "EASY",
         task: "Kızgın kumlara devasa harflerle 'AKIS' yazın, etrafını süsleyin ve dalgalar yutmadan önce fotoğrafını çekin.",
-        clue: "Akşamüstü herkesin güneşe veda etmek için toplandığı, sahilin en batı ucundaki seyir noktasına git.",
+        clue: "Gün batarken tabelamızın yanında olmak isteyebilirsiniz.",
         shortcut: "QR-SUNSET",
         staffPassword: "SUNSETGOLD",
         icon: "🌅"
     },
     "9_penguen": {
         id: "9_penguen",
-        name: "Gizli Bölge (Peluş Penguen)",
+        name: "Gizli Bölge (Gizli Figür)",
         category: "Gizli Görev",
         difficulty: "SECRET",
-        task: "Gizli Figürü Bul! Sahilin gizli bir köşesinde saklı duran sevimli peluş pengueni bulun ve onunla grupça en sevimli zafer pozunuzu verip fotoğraf çekinin!",
-        clue: "GİZLİ GÖREV! Sahilin kumlarında kutuplardan gelmiş sevimli bir peluş canlı gizlenmiş. Onu bul ve sırrı tamamla!",
+        task: "Gizli figürü buldunuz! Onunla grupça zafer pozunuzu verin.",
+        clue: "GİZLİ GÖREV! Sahilin kumlarında gizemli bir figür gizlenmiş. Onu bul ve sırrı tamamla!",
         shortcut: "QR-PENGUEN",
         staffPassword: "PENGUINLOVE",
-        icon: "🐧"
+        icon: "🔍"
     },
     "10_final": {
         id: "10_final",
         name: "Final Alanı (Görev Masası)",
         category: "Final",
         difficulty: "FINAL",
-        task: "Bulduğunuz peluş pengueni ana görev masasına getirin ve tüm takım üyelerinizle birlikte görevlilerin önünde havaya sıçrayarak 'Zafer Atlayışı' videosu çekin!",
+        task: "Tebrikler, muhteşem bir macera çıkardınız ve artık Beach Quest şampiyonusunuz! Macerayı tam olarak kaç dakikada tamamladığınızı öğrenmek ve kupayı kaldırmak için son onay şifresini girin: CHAMPION",
         clue: "FINAL ETABI! Maceraya başladığın yere geri dön, tüm başarılarını tescilleyip kupayı kaldırma zamanı!",
         shortcut: "QR-FINAL",
         staffPassword: "CHAMPION",
@@ -307,7 +307,7 @@ function renderPassportStamps() {
         
         let iconHtml = '<i class="lucide-palm-tree">🌴</i>';
         if (i === 9) iconHtml = '<i>🏆</i>';
-        if (i === 8) iconHtml = '<i>🐧</i>';
+        if (i === 8) iconHtml = '<i>🔍</i>';
 
         stampElement.innerHTML = `
             ${iconHtml}

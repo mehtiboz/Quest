@@ -10,16 +10,16 @@ Her bölgenin kendine ait bir fiziksel QR kodu (veya manuel tarama kodu) ve gör
 
 | Etap No | Bölge Adı | QR Manuel Kod | Görevli Parolası | Kategori | Görev Özeti |
 | :---: | :--- | :---: | :---: | :---: | :--- |
-| **1** | **Giriş Alanı (Başlangıç)** | `QR-GIRIS` | **`BEACHSTART`** | Başlangıç | Kayıt masası, bileklik teslimi. |
+| **1** | **Giriş Alanı (Başlangıç)** | `QR-GIRIS` | **`BEACHSTART`** | Başlangıç | Kayıt masası, pasaport kartı teslimi. |
 | **2** | **Voleybol Alanı** | `QR-VOLLEY` | **`VOLLEYWIN`** | Beach Challenge | Voleybol servisi veya takım bloğu çekimi. |
 | **3** | **DJ Booth** | `QR-DJ` | **`DANCEROCKS`** | Sosyal Görev | Favori yaz şarkısına eşlik edip dans. |
 | **4** | **Beach Bar** | `QR-BAR` | **`COOLDOWN`** | Komik Görevler | Dramatik ağır çekim model yürüyüşü. |
-| **5** | **Dekor Alanı** | `QR-DEKOR` | **`PRETTYVIEW`** | QR & Bulmaca | Renkli tabelanın altında abartılı manken pozu. |
+| **5** | **Dekor Alanı** | `QR-DEKOR` | **`PRETTYVIEW`** | QR & Bulmaca | Renkli pankartlarla grupça fotoğraf çekimi. |
 | **6** | **360 Video** | `QR-360` | **`SPIN360`** | Komik Görevler | Eğlenceli ve hareketli 360 derece video. |
-| **7** | **Su Sporları İstasyonu** | `QR-WATER` | **`WAVESTRIKE`** | Beach Challenge | Kano/sörf tahtası ile yaratıcı grup pozu. |
+| **7** | **Su Sporları İstasyonu** | `QR-WATER` | **`WAVESTRIKE`** | Beach Challenge | Sahilde ekipçe deniz selfiesi çekimi. |
 | **8** | **Gün Batımı Noktası** | `QR-SUNSET` | **`SUNSETGOLD`** | QR & Bulmaca | Kuma dev 'AKIS' yazıp süsleme. |
-| **9** | **Peluş Penguen (Gizli)** | `QR-PENGUEN` | **`PENGUINLOVE`** | Gizli Görev | Sahile saklanmış sevimli peluş pengueni bulma. |
-| **10** | **Final Alanı (Görev Masası)** | `QR-FINAL` | **`CHAMPION`** | Final | Pengueni getirip zafer zıplaması çekimi. |
+| **9** | **Gizli Figür (Gizli)** | `QR-PENGUEN` | **`PENGUINLOVE`** | Gizli Görev | Sahile saklanmış sevimli gizli figürü bulma. |
+| **10** | **Final Alanı (Görev Masası)** | `QR-FINAL` | **`CHAMPION`** | Final | Figürün teslimi ve final şifre girişi. |
 
 ---
 

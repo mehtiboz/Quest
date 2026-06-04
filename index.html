@@ -31,13 +31,13 @@
             <div class="glass-panel landing-card">
                 <h2 style="font-size: 1.5rem; margin-bottom: 12px;">Maceraya Hazır Mısın?</h2>
                 <p class="landing-desc">
-                    Beach Quest, sahildeki 7 farklı gizli bölgeyi keşfedip görevleri tamamlayacağın, ardından gizli nesneyi (sevimli peluş pengueni!) bulup şampiyonluğa koşacağın dinamik bir macera oyunudur!
+                    Beach Quest, sahildeki 7 farklı gizli bölgeyi keşfedip görevleri tamamlayacağın, ardından gizli figürü bulup şampiyonluğa koşacağın dinamik bir macera oyunudur!
                 </p>
                 
                 <form id="welcome-form" onsubmit="handleStartQuest(event)">
                     <div class="input-group">
                         <label for="team-name-input" class="input-label">TAKIM ADINIZ</label>
-                        <input type="text" id="team-name-input" class="input-field" placeholder="Örn: Kuzey Penguenleri" autocomplete="off" required>
+                        <input type="text" id="team-name-input" class="input-field" placeholder="Örn: Deniz Yıldızları" autocomplete="off" required>
                     </div>
                     
                     <button type="submit" class="btn btn-primary">
@@ -54,7 +54,7 @@
                 <div style="font-size: 0.85rem; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; color: var(--text-muted);">
                     <div>• Sahildeki 7 ara bölgeyi sırayla bulup QR kodları okutun.</div>
                     <div>• Bölgelerdeki görevleri yerine getirdikten sonra alandaki görevliye gösterip doğrulama şifrenizi alın.</div>
-                    <div>• Tüm etaplar tamamlandığında gizli kutup canlısı <strong>Peluş Penguen</strong> figürünü bulup final noktasına getirin!</div>
+                    <div>• Tüm etaplar tamamlandığında <strong>Gizli Figürü</strong> bulup final noktasına getirin!</div>
                 </div>
             </div>
         </section>
@@ -166,7 +166,7 @@
                 <p style="font-size: 0.85rem; color: var(--primary-teal); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px;">BEACH QUEST ŞAMPİYONU!</p>
 
                 <p class="congratulations-message">
-                    Sahildeki tüm etapları başarıyla tamamladınız, gizli peluş pengueni buldunuz ve görev masasında kupayı kaldırmayı başardınız!
+                    Sahildeki tüm etapları başarıyla tamamladınız, gizli figürü buldunuz ve görev masasında kupayı kaldırmayı başardınız!
                 </p>
 
                 <div class="finish-stats" style="grid-template-columns: 1fr;">
@@ -191,7 +191,7 @@
     <!-- ================= PERSISTENT BOTTOM PASSPORT BAR ================= -->
     <div id="bottom-passport-bar" class="bottom-passport-bar" style="display: none; justify-content: center;">
         <button onclick="renderBottomSheetPassport()" class="passport-trigger-btn" style="width: 100%; justify-content: center;">
-            <span>🐧</span> <span id="bottom-team-name">Takım</span>
+            <span>🔍</span> <span id="bottom-team-name">Takım</span>
         </button>
     </div>
 
@@ -230,7 +230,7 @@
             <div class="manual-entry-divider">Veya Manuel Kod Girin</div>
             
             <div class="input-group" style="margin-bottom: 15px;">
-                <input type="text" id="manual-code-input" class="input-field" placeholder="Örn: QR-VOLLEY" style="text-align: center; font-weight: 700; text-transform: uppercase;">
+                <input type="text" id="manual-code-input" class="input-field" placeholder="Kod taranmıyor mu? Yardım isteyin" style="text-align: center; font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">
             </div>
 
             <div style="display: flex; gap: 10px;">
